@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript Event Handling — Alfido Tech</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --accent1: #00f5ff;
+      --accent2: #ff00e0;
+      --bg1: #0f2027;
+      --bg2: #203a43;
+      --bg3: #2c5364;
+      --glass: rgba(255, 255, 255, 0.1);
+      --border: rgba(255, 255, 255, 0.25);
+      --text: #e8f6ff;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--bg1), var(--bg2), var(--bg3));
+      background-size: 300% 300%;
+      animation: gradientMove 12s ease infinite;
+      font-family: 'Poppins', sans-serif;
+      color: var(--text);
+      transition: background 0.8s ease-in-out;
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .container {
+      text-align: center;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 42px;
+      width: 90%;
+      max-width: 600px;
+      backdrop-filter: blur(22px);
+      box-shadow: 0 15px 45px rgba(0, 0, 0, 0.45);
+      transition: transform 0.3s ease;
+    }
+
+    .container:hover {
+      transform: translateY(-6px);
+    }
+
+    h1 {
+      font-size: 2rem;
+      background: linear-gradient(90deg, var(--accent1), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 18px;
+    }
+
+    p {
+      font-size: 1rem;
+      opacity: 0.85;
+    }
+
+    .btn {
+      margin-top: 10px;
+      background: linear-gradient(90deg, var(--accent1), var(--accent2));
+      color: #001018;
+      border: none;
+      padding: 14px 34px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 0 22px rgba(255, 0, 224, 0.35),
+                  0 0 22px rgba(0, 245, 255, 0.35);
+      transition: all 0.3s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    .btn:hover {
+      transform: scale(1.06);
+      box-shadow: 0 0 34px rgba(255, 0, 224, 0.6),
+                  0 0 34px rgba(0, 245, 255, 0.6);
+    }
+
+    .color-display {
+      margin-top: 24px;
+      font-size: 1.05rem;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px dashed var(--border);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .color-display:hover {
+      transform: scale(1.05);
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .info {
+      margin-top: 28px;
+      font-size: 0.9rem;
+      color: #c7d7e3;
+      line-height: 1.6;
+    }
+
+    .highlight {
+      color: var(--accent1);
+      font-weight: 600;
+    }
+
+    .footer {
+      margin-top: 24px;
+      font-size: 0.8rem;
+      opacity: 0.75;
+    }
+
+    .footer a {
+      color: var(--accent1);
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎨 JavaScript Event Handling</h1>
+    <p>
+      Click the button to generate a <span class="highlight">random background gradient</span>.
+      You can also double-click, hover, or press <span class="highlight">Space</span>.
+    </p>
+
+    <button class="btn" id="changeColorBtn">Change Background</button>
+
+    <div class="color-display" id="colorDisplay">
+      Current Gradient: #0f2027 → #2c5364
+    </div>
+
+    <div class="info">
+      <p><strong>Events Demonstrated:</strong></p>
+      <ul style="list-style:none; padding:0;">
+        <li>✔️ Click — Change background</li>
+        <li>✔️ Mouseover — Button glow</li>
+        <li>✔️ Double-click — Reset background</li>
+        <li>✔️ Keyboard (Space) — Trigger event</li>
+        <li>✔️ Click — Copy gradient code</li>
+      </ul>
+    </div>
+
+    <div class="footer">
+      Made with 💙 by <a href="#">Alfido Tech</a>
+    </div>
+  </div>
+
+  <script>
+    const btn = document.getElementById('changeColorBtn');
+    const display = document.getElementById('colorDisplay');
+    let currentColor = '';
+
+    function randomColor() {
+      const letters = '0123456789ABCDEF';
+      let color = '#';
+      for (let i = 0; i < 6; i++) {
+        color += letters[Math.floor(Math.random() * 16)];
+      }
+      return color;
+    }
+
+    function changeBackground() {
+      const c1 = randomColor();
+      const c2 = randomColor();
+      document.body.style.background =
+        `linear-gradient(135deg, ${c1}, ${c2})`;
+      document.body.style.backgroundSize = '300% 300%';
+      currentColor = `${c1} → ${c2}`;
+      display.textContent = `Current Gradient: ${currentColor}`;
+    }
+
+    function resetBackground() {
+      document.body.style.background =
+        'linear-gradient(135deg, #0f2027, #203a43, #2c5364)';
+      display.textContent = 'Reset to default gradient';
+    }
+
+    function copyColor() {
+      navigator.clipboard.writeText(currentColor);
+      display.textContent = `Copied: ${currentColor}`;
+      setTimeout(() => {
+        display.textContent = `Current Gradient: ${currentColor}`;
+      }, 1200);
+    }
+
+    btn.addEventListener('click', changeBackground);
+    btn.addEventListener('dblclick', resetBackground);
+    display.addEventListener('click', copyColor);
+
+    document.addEventListener('keydown', e => {
+      if (e.code === 'Space') changeBackground();
+    });
+  </script>
+</body>
+</html>
